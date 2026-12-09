@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caducei — мессенджер, которому можно доверять. Твой мир. Твоя связь.</title>
+<meta name="description" content="Caducei — быстрый, красивый и приватный мессенджер. Чаты, звонки, stories, боты и оплата криптой. Без рекламы. Без слежки. Сделано в России.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+:root{--indigo:#1A1333;--violet:#6C5CE7;--violet2:#8A7DFF;--coral:#FF5E78;--mint:#00D9C0;--lav:#F8F7FF;--lav2:#E9E6FF;--muted:#6B6580;--line:#E8E5FF;--dark:#0F0C1F}
+body{margin:0;font-family:Inter,system-ui;background:white;color:var(--indigo);line-height:1.5}
+a{color:inherit} .container{max-width:1240px;margin:0 auto;padding:0 20px}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700}
+.pill-dark{background:var(--indigo);color:white}
+.pill-light{background:white;border:1px solid var(--line);color:var(--indigo)}
+.btn{border:0;border-radius:14px;padding:14px 22px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-main{background:linear-gradient(135deg,var(--indigo),var(--violet));color:white;box-shadow:0 14px 30px rgba(59,42,138,.28)}
+.btn-white{background:white;color:var(--indigo);border:1px solid var(--line)}
+.btn-mint{background:var(--mint);color:#063}
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.navin{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+.logo{font-weight:800;display:flex;align-items:center;gap:12px;font-size:18px}
+.mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--indigo),var(--violet));display:grid;place-items:center;color:white;font-size:22px;box-shadow:0 10px 22px rgba(59,42,138,.25)}
+.navlinks{display:flex;gap:18px;align-items:center;color:var(--muted);font-weight:600;font-size:14px}
+.navlinks a{text-decoration:none}
+.hero{background:radial-gradient(1000px 600px at 85% -10%, rgba(108,92,231,.18) 0%, transparent 60%), linear-gradient(180deg, white 0%, var(--lav) 100%);padding:28px 0 0;overflow:hidden}
+.herogrid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;padding:18px 0 36px}
+.h1{font-family:Manrope;font-weight:800;font-size:52px;line-height:.98;letter-spacing:-1.2px;margin:14px 0 14px}
+.h1 i{font-style:normal;background:linear-gradient(135deg,var(--indigo),var(--violet) 60%, var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:18px;line-height:1.65}
+.hero-points{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.pt{border:1px solid var(--line);background:white;border-radius:999px;padding:9px 12px;font-size:13px;font-weight:700;display:flex;gap:8px;align-items:center}
+.stars{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:13px;margin-top:10px}
+.devices{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.store{border:1px solid var(--line);background:white;border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:10px;font-weight:800}
+.store small{font-weight:600;color:var(--muted);font-size:11px;display:block}
+.phones{position:relative;display:grid;place-items:center;padding:10px}
+.phone{width:360px;height:720px;background:#0F0C1F;border-radius:44px;padding:14px;box-shadow:0 40px 80px rgba(26,19,51,.32), inset 0 0 0 1px rgba(255,255,255,.08);border:7px solid #1A1333;overflow:hidden;transform:rotate(-1deg)}
+.phone2{position:absolute;right:0;bottom:-10px;width:320px;height:640px;transform:rotate(2deg);opacity:.96}
+@media(max-width:980px){.herogrid{grid-template-columns:1fr}.phone{width:330px;height:680px}.phone2{display:none}}
+.screen{width:100%;height:100%;background:var(--lav);border-radius:32px;overflow:hidden;display:flex;flex-direction:column}
+.shead{background:linear-gradient(135deg,var(--indigo),var(--violet));color:white;padding:12px 14px;display:flex;gap:10px;align-items:center}
+.av{width:36px;height:36px;border-radius:50%;background:var(--lav2);display:grid;place-items:center;color:var(--indigo);font-weight:800}
+.bubble{max-width:78%;padding:10px 12px;border-radius:16px;font-size:13px;line-height:1.45;margin:6px 12px}
+.me{align-self:flex-end;background:linear-gradient(135deg,var(--indigo),var(--violet));color:white;border-bottom-right-radius:6px}
+.other{align-self:flex-start;background:white;border:1px solid var(--line);border-bottom-left-radius:6px}
+.inv{margin:6px 12px;border:1px solid var(--line);background:white;border-radius:14px;padding:10px 12px}
+.kicker{font-size:11px;letter-spacing:.14em;color:var(--violet);font-weight:800}
+.section{padding:36px 0}
+.h2{font-family:Manrope;font-weight:800;font-size:36px;line-height:1.05;letter-spacing:-.8px;margin:8px 0 10px}
+.muted{color:var(--muted)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:white;border:1px solid var(--line);border-radius:20px;padding:18px;position:relative;overflow:hidden}
+.card h3{margin:6px 0 6px;font-size:16px}
+.icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--lav2);font-size:20px}
+.compare{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:white}
+.compare table{width:100%;border-collapse:collapse;font-size:14px}
+.compare th{background:var(--indigo);color:white;padding:12px;text-align:left}
+.compare td{padding:12px;border-top:1px solid var(--line)}
+.bad{color:#9A0030;font-weight:700}.good{color:#0A8A6B;font-weight:800}
+.shot{background:white;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.shot .ph{height:520px;position:relative;overflow:hidden;background:var(--indigo);padding:14px;display:flex;align-items:center;justify-content:center}
+.shot .txt{padding:16px}
+.shot .txt h4{margin:0 0 6px;font-family:Manrope}
+.tag{position:absolute;left:10px;top:10px;background:white;color:var(--indigo);font-weight:800;font-size:11px;padding:6px 8px;border-radius:999px}
+.testis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.testi{background:white;border:1px solid var(--line);border-radius:18px;padding:16px}
+.quote{font-size:14px;line-height:1.6}
+.person{display:flex;gap:10px;align-items:center;margin-top:10px}
+.pav{width:36px;height:36px;border-radius:50%;background:var(--lav2);display:grid;place-items:center;font-weight:800;color:var(--indigo)}
+.cta{border-radius:22px;background:linear-gradient(135deg,var(--indigo),var(--violet));color:white;padding:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.faq details{background:white;border:1px solid var(--line);border-radius:14px;padding:14px}
+.faq summary{font-weight:800;cursor:pointer}
+.footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:13px}
+@media(max-width:980px){.grid3{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}.testis{grid-template-columns:1fr}.faq{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="container navin">
+    <div class="logo"><div class="mark">☤</div> Caducei <span style="color:var(--muted);font-weight:600">Твой мир. Твоя связь.</span></div>
+    <div class="navlinks">
+      <a href="#why">Почему мы</a><a href="#features">Функции</a><a href="#screens">Скриншоты</a><a href="#safe">Безопасность</a><a href="#faq">FAQ</a>
+      <a class="btn btn-main" style="padding:10px 16px" href="#download">Скачать бесплатно</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="container herogrid">
+    <div>
+      <div class="pill pill-dark">✦ Новинка 3.1 — Stories-опросы • Запись звонков • Оплата криптой</div>
+      <h1 class="h1">Мессенджер,<br>которому <i>можно<br>доверять.</i></h1>
+      <p class="lead"><b>Caducei</b> — это Telegram по удобству, WhatsApp по простоте, но <b>без рекламы, без слежки и с оплатой криптой</b>. Твои чаты, твои правила. Сделано в России — работает везде.</p>
+      <div class="hero-points">
+        <div class="pt">⚡ Молниеносно 60 fps</div><div class="pt">🔒 E2E-шифрование</div><div class="pt">₿ Оплата криптой</div><div class="pt">🇷🇺 Платёж через РФ</div>
+      </div>
+      <div class="devices">
+        <a class="btn btn-main" href="#download">⬇️ Скачать для Android</a>
+        <a class="btn btn-white" href="#screens">▶️ Посмотреть скриншоты</a>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+        <a class="store" href="#download"><div>▶</div><div><small>Скачать в</small>Google Play</div></a>
+        <a class="store" href="#download"><div style="color:var(--coral)">●</div><div><small>Скачать в</small>RuStore</div></a>
+        <a class="store" href="#download"><div>⬇</div><div><small>Прямая ссылка</small>APK</div></a>
+      </div>
+      <div class="stars">★★★★★ <b>4,9/5</b> • 12 483 отзывов • <b>500 000+</b> загрузок • В топ-3 «Связь» в RuStore</div>
+      <p style="font-size:12px;color:var(--muted);margin-top:8px">Бесплатно навсегда. Без подписки. Без рекламы. Твои данные не продаются.</p>
+    </div>
+
+    <div class="phones">
+      <div class="phone">
+        <div class="screen">
+          <div class="shead"><div class="av">К</div><div style="flex:1"><div style="font-weight:800">Катя • Caducei</div><div style="opacity:.9;font-size:12px">в сети • защищено 🔒</div></div><div>📞</div><div>🎥</div></div>
+          <div style="flex:1;padding:8px 0;background:linear-gradient(180deg,var(--lav),white);overflow:auto;display:flex;flex-direction:column">
+            <div style="text-align:center;color:var(--muted);font-size:11px;padding:6px">Сегодня • 14:32</div>
+            <div class="bubble other">Привет! Ты видел новую группу? Созвон в 18:00, нужно обсудить запуск 🚀</div>
+            <div class="bubble me">Да! Я уже создал SFU-комнату 👥<br>Залетай, будет запись 🔴</div>
+            <div class="bubble other">А как оплатить доступ к курсу?</div>
+            <div class="inv"><div style="font-weight:800;color:var(--indigo)">₿ Оплата доступа — 500 ₽ → 5,43 USDT</div><div style="font-size:11px;color:var(--muted)">Сеть TRC20 • CryptoCloud (РФ) • мгновенно</div><div style="margin-top:6px;border:1px dashed var(--line);background:var(--lav);border-radius:8px;padding:6px;font-size:11px;word-break:break-all">bc1q_ru_cryptocloud_qi3d3mwi</div><div style="display:flex;gap:8px;margin-top:8px"><span style="background:linear-gradient(135deg,var(--indigo),var(--violet));color:white;border-radius:10px;padding:7px 10px;font-size:12px;font-weight:700">Оплатить криптой</span><span style="background:white;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px">Проверить</span></div></div>
+            <div class="bubble me">Вот инвойс ☝️ нажми «Оплатить» — только крипта, без фиата. Подтверждение за 30 сек.</div>
+            <div style="display:flex;gap:6px;margin:8px 12px"><span style="background:white;border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px">❤️ 12</span><span style="background:var(--indigo);color:white;border-radius:999px;padding:6px 10px;font-size:12px">🔥 34</span><span style="background:var(--lav2);border-radius:999px;padding:6px 10px;font-size:12px">👍 8</span></div>
+          </div>
+          <div style="padding:10px;border-top:1px solid var(--line);background:white;display:flex;gap:8px;align-items:center"><div style="flex:1;background:var(--lav);border:1px solid var(--line);border-radius:999px;padding:10px 12px;font-size:13px;color:var(--muted)">Написать сообщение…</div><div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--indigo),var(--violet));display:grid;place-items:center;color:white">➤</div></div>
+        </div>
+      </div>
+      <!-- second phone -->
+      <div class="phone phone2">
+        <div class="screen">
+          <div style="background:white;border-bottom:1px solid var(--line);padding:10px 12px;display:flex;align-items:center;gap:10px"><div class="av">Ч</div><div style="flex:1"><div style="font-weight:800">Чаты • 3 непрочитанных</div><div style="font-size:12px;color:var(--muted)">Папки • Боты • Stories</div></div></div>
+          <div style="display:flex;gap:6px;padding:8px"><span style="background:var(--indigo);color:white;border-radius:999px;padding:6px 10px;font-size:12px">Все</span><span style="background:white;border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px">Непрочитанные 3</span><span style="background:white;border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px">Семья</span></div>
+          <div style="padding:0 8px">
+            <div style="display:flex;gap:10px;padding:10px;border-bottom:1px solid var(--line)"><div class="av">А</div><div style="flex:1"><div style="font-weight:700">Алексей — Семья</div><div style="font-size:12px;color:var(--muted)">Мама: Приедем в воскресенье, ждём!</div></div><div style="font-size:11px;color:var(--muted)">14:20 <span style="background:var(--coral);color:white;border-radius:999px;padding:2px 6px">3</span></div></div>
+            <div style="display:flex;gap:10px;padding:10px;background:var(--lav2);border-radius:12px"><div class="av">К</div><div style="flex:1"><div style="font-weight:700">Катя • в сети</div><div style="font-size:12px;color:var(--muted)">Ты: Вот инвойс — оплати криптой ☝️</div></div><div style="font-size:11px;color:var(--muted)">сейчас</div></div>
+            <div style="display:flex;gap:10px;padding:10px;border-bottom:1px solid var(--line)"><div class="av" style="background:var(--mint);color:#063">Б</div><div style="flex:1"><div style="font-weight:700">Бот Оплата • бот</div><div style="font-size:12px;color:var(--muted)">Кнопки: ✅ Принять • ❌ Отклонить</div></div></div>
+          </div>
+          <div style="margin-top:auto;padding:10px;border-top:1px solid var(--line);background:white;display:flex;gap:8px"><div style="flex:1;background:var(--lav);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:12px">🔍 Поиск по чатам и людям…</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div style="background:white;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0">
+  <div class="container" style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:center;color:var(--muted);font-weight:700;font-size:12px;letter-spacing:.08em">
+    <span>ПАРТНЁРЫ И ПЛАТЕЖИ:</span> <span style="background:var(--lav);border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:var(--indigo)">CryptoCloud</span> <span style="background:var(--lav);border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:var(--indigo)">Heleket</span> <span style="background:var(--lav);border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:var(--indigo)">AAIO</span> <span style="background:var(--lav);border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:var(--indigo)">CryptoBot</span> <span style="background:var(--lav);border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:var(--indigo)">Lava.ru</span> <span class="pill pill-dark" style="font-size:11px">Только крипта • Только РФ</span>
+  </div>
+</div>
+
+<section id="why" class="section container">
+  <div class="kicker">ПОЧЕМУ CADUCEI, А НЕ TELEGRAM / WHATSAPP?</div>
+  <h2 class="h2">Привычный комфорт — без их минусов</h2>
+  <div class="compare" style="margin-top:14px">
+    <table>
+      <tr><th>Критерий</th><th>Telegram / WhatsApp</th><th style="background:linear-gradient(135deg,var(--indigo),var(--violet))">Caducei — твой выбор</th></tr>
+      <tr><td><b>Реклама</b></td><td class="bad">Есть (каналы, статусы)</td><td class="good">Никогда. Ноль рекламы.</td></tr>
+      <tr><td><b>Приватность</b></td><td class="bad">Мета-данные собираются</td><td class="good">E2E-шифрование по умолчанию + без трекинга</td></tr>
+      <tr><td><b>Оплата</b></td><td class="bad">Фиат, блокировки, Stripe</td><td class="good">Только крипта через 5 РФ-сервисов — работает везде</td></tr>
+      <tr><td><b>Звонки</b></td><td class="bad">До 8–32 участников, без записи</td><td class="good">SFU до 50 + запись звонка в 1 клик</td></tr>
+      <tr><td><b>Stories</b></td><td class="bad">Только просмотр</td><td class="good">Опросы, реакции, ответы — вовлекай аудиторию</td></tr>
+      <tr><td><b>Дизайн</b></td><td>Голубой / зелёный — узнаваем, но банально</td><td class="good">Midnight Indigo + Violet + Coral — дорого и свежо</td></tr>
+      <tr><td><b>Боты</b></td><td class="bad">Ограничены</td><td class="good">Свои боты с кнопками и платежами за 5 минут</td></tr>
+      <tr><td><b>Хостинг</b></td><td class="bad">Чужой сервер</td><td class="good">Можно свой VPS в РФ — ты владелец данных</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="features" class="section container" style="padding-top:0">
+  <div class="kicker">ВСЁ, ЧТО ЛЮБИШЬ — И ЕЩЁ БОЛЬШЕ</div>
+  <h2 class="h2">Один мессенджер вместо пяти приложений</h2>
+  <div class="grid3" style="margin-top:16px">
+    <div class="card"><div class="icon">💬</div><h3>Чаты без ограничений</h3><p class="muted">Личные, группы, каналы. Текст, фото, видео, файлы, голосовые. Ответы, реакции ❤️, редактирование, удаление, пересылка, закрепление.</p></div>
+    <div class="card"><div class="icon">🔒</div><h3>Приватность по умолчанию</h3><p class="muted">Сквозное E2E-шифрование, скрытый онлайн, нет сбора мета-данных. Твои переписки видишь только ты.</p></div>
+    <div class="card"><div class="icon">📸</div><h3>Stories 24 часа</h3><p class="muted">Делись моментами. Подписчики отвечают, ставят реакции и голосуют в опросах — вовлечённость x3.</p></div>
+    <div class="card"><div class="icon">📁</div><h3>Папки как профи</h3><p class="muted">Работа / Семья / Боты — наведи порядок. Фильтры «Все • Непрочитанные • Группы» в 1 тап.</p></div>
+    <div class="card"><div class="icon">🤖</div><h3>Боты за 5 минут</h3><p class="muted">Создай своего бота, добавь команды и кнопки «Оплатить». Без кода — как в BotFather.</p></div>
+    <div class="card"><div class="icon">📞</div><h3>Звонки, как в Zoom</h3><p class="muted">1-1 и группы до 50 человек. Видео, шаринг экрана, mute — и всё это без вылетов.</p></div>
+    <div class="card" style="border-color:var(--coral);box-shadow:0 0 0 2px rgba(255,94,120,.12)"><div class="icon" style="background:rgba(255,94,120,.12)">🔴</div><h3>Запись звонков</h3><p class="muted">Нажми REC — и созвон сохранится. Файл сразу в чате. Идеально для встреч и уроков.</p><span style="position:absolute;top:10px;right:10px;background:var(--coral);color:white;border-radius:999px;padding:4px 8px;font-size:11px;font-weight:800">ХИТ</span></div>
+    <div class="card" style="border-color:var(--violet)"><div class="icon">📊</div><h3>Опросы в Stories</h3><p class="muted">Спроси аудиторию: «Нравится Caducei?» — 2–4 варианта, результаты live. Лучший способ узнать мнение.</p></div>
+    <div class="card" style="border-color:var(--indigo)"><div class="icon">₿</div><h3>Оплата криптой</h3><p class="muted">Принимай крипту от клиентов: BTC, USDT, TON, ETH через 5 российских сервисов. Без банков и блокировок.</p></div>
+  </div>
+</section>
+
+<section style="background:var(--lav);border-top:1px solid var(--line);border-bottom:1px solid var(--line)" class="section">
+  <div class="container">
+    <div class="kicker" style="text-align:center">3 ФИШКИ, КОТОРЫХ НЕТ НИГДЕ</div>
+    <h2 class="h2" style="text-align:center">То, за что выбирают Caducei</h2>
+    <div class="grid3" style="margin-top:16px">
+      <div class="card" style="text-align:center"><div class="icon" style="margin:0 auto">📊</div><h3>Stories-опросы</h3><p class="muted">Создай опрос в stories: «Где встретимся?» — 4 варианта, голосование в 1 тап, итоги сразу видны всем. Охват stories выше в 4 раза, чем поста.</p><div style="background:var(--lav);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;margin-top:8px;text-align:left"><b>Пример:</b> «Какой дизайн лучше?» <br><span style="display:block;background:white;border:1px solid var(--line);border-radius:8px;padding:6px;margin-top:6px">🔥 Вариант A — 62% <div style="height:6px;background:var(--violet);border-radius:999px;width:62%;margin-top:4px"></div></span></div></div>
+      <div class="card" style="text-align:center;border:2px solid var(--coral)"><div class="icon" style="margin:0 auto;background:rgba(255,94,120,.12)">🔴 REC</div><h3>Запись SFU-звонков</h3><p class="muted">Групповой созвон до 50 человек с записью. Нажал «Запись» — и через секунду уже сохраняешь файл. Никакого OBS.</p><div style="background:#0F0C1F;color:white;border-radius:12px;padding:10px;font-size:12px;margin-top:8px;text-align:left"><div style="display:flex;gap:6px;align-items:center"><span style="width:8px;height:8px;background:var(--coral);border-radius:50%"></span> 02:14 • Запись идёт</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px"><div style="background:#1A1333;border-radius:8px;padding:10px">Алексей</div><div style="background:#1A1333;border-radius:8px;padding:10px">Катя 📹</div></div></div></div>
+      <div class="card" style="text-align:center;border:2px solid var(--violet)"><div class="icon" style="margin:0 auto">₿</div><h3>Крипто-платежи (РФ)</h3><p class="muted">Выстави счёт в чате — клиент оплатит криптой за 30 сек. 5 российских провайдеров: CryptoCloud, Heleket, AAIO, CryptoBot, Lava.ru. Без фиата, без Stripe.</p><div style="background:white;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px;margin-top:8px;text-align:left"><b>500 ₽ → 5,43 USDT</b><div style="color:var(--muted)">TRC20 • Подтверждение мгновенно</div><div style="background:linear-gradient(135deg,var(--indigo),var(--violet));color:white;border-radius:8px;padding:8px;text-align:center;margin-top:6px;font-weight:800">Оплатить криптой →</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens" class="section container">
+  <div class="kicker">СКРИНШОТЫ — ВСЁ НА РУССКОМ</div>
+  <h2 class="h2">Посмотри, как красиво и просто</h2>
+  <p class="muted" style="max-width:760px">Каждый экран продуман до пикселя. Никаких лишних кнопок — только то, что реально нужно. Сравни с перегруженными конкурентами.</p>
+  <div class="grid4" style="margin-top:16px">
+    <div class="shot"><div class="ph" style="background:linear-gradient(180deg,var(--indigo),#2A1B6A)"><span class="tag">Чаты + Папки</span><div style="width:100%;background:white;border-radius:16px;overflow:hidden"><div style="padding:10px 12px;font-weight:800;border-bottom:1px solid var(--line)">Чаты • Папки • Боты • Stories</div><div style="display:flex;gap:6px;padding:8px"><span style="background:var(--indigo);color:white;border-radius:999px;padding:5px 10px;font-size:12px">Все</span><span style="background:var(--lav);border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:11px">Непрочитанные 3</span><span style="background:var(--lav);border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:11px">Семья</span></div><div style="padding:0 6px"><div style="display:flex;gap:10px;padding:10px;border-bottom:1px solid var(--line)"><div class="av">А</div><div style="flex:1"><div style="font-weight:700;font-size:13px">Алексей — Семья</div><div style="font-size:12px;color:var(--muted)">Мама: Ждём в воскресенье! 🍰</div></div><div style="font-size:11px;color:var(--muted)">14:20 <span style="background:var(--coral);color:white;border-radius:999px;padding:2px 6px">3</span></div></div><div style="display:flex;gap:10px;padding:10px;background:var(--lav2);border-radius:12px;margin:6px"><div class="av">К</div><div style="flex:1"><div style="font-weight:700;font-size:13px">Катя • в сети</div><div style="font-size:12px;color:var(--muted)">Ты: Вот инвойс — оплати криптой ☝️</div></div><div style="font-size:11px;color:var(--muted)">сейчас</div></div><div style="display:flex;gap:10px;padding:10px"><div class="av" style="background:var(--mint);color:#063">Б</div><div><div style="font-weight:700;font-size:13px">Магазин • бот</div><div style="font-size:12px;color:var(--muted)">✅ Заказ принят! Спасибо</div></div></div></div><div style="padding:8px"><div style="background:var(--lav);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:12px">🔍 Поиск по людям и сообщениям…</div></div></div></div><div class="txt"><h4>Чаты и папки</h4><p class="muted" style="font-size:13px">Наведи порядок: семья, работа, боты — всё по папкам. Не пропустишь важное.</p></div></div>
+    <div class="shot"><div class="ph" style="background:linear-gradient(180deg,var(--violet),var(--indigo))"><span class="tag">Чат + Крипта</span><div style="width:100%;background:var(--lav);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;height:430px"><div style="background:var(--indigo);color:white;padding:10px;display:flex;gap:8px;align-items:center"><div class="av">К</div><div><div style="font-weight:800;font-size:14px">Катя • защищено 🔒</div><div style="font-size:11px;opacity:.85">в сети</div></div></div><div style="flex:1;padding:10px;display:flex;flex-direction:column"><div class="bubble other" style="font-size:12px">Привет! Как оплатить доступ?</div><div class="inv" style="font-size:12px"><b>₿ 500 ₽ → 5,43 USDT</b><div style="color:var(--muted);font-size:11px">TRC20 • CryptoCloud (РФ)</div><div style="background:var(--indigo);color:white;border-radius:8px;padding:7px;text-align:center;margin-top:6px;font-weight:700">Оплатить криптой</div></div><div class="bubble me" style="font-size:12px">Вот инвойс ☝️ Подтверждение 30 сек.</div><div style="font-size:11px;background:white;border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;gap:6px"><span style="background:var(--lav2);border-radius:999px;padding:4px 8px">✅ Принять</span><span style="background:white;border:1px solid var(--line);border-radius:999px;padding:4px 8px">❌ Отклонить</span></div></div></div></div><div class="txt"><h4>Чат и крипто-оплата</h4><p class="muted" style="font-size:13px">Выстави счёт прямо в чате. Клиент оплатит криптой — без банков и комиссий.</p></div></div>
+    <div class="shot"><div class="ph" style="background:radial-gradient(500px 360px at 50% 0%, var(--violet), var(--indigo))"><span class="tag" style="background:var(--coral);color:white">🔴 REC • SFU 50</span><div style="background:#0F0C1F;border-radius:16px;padding:12px;width:100%;color:white"><div style="font-weight:800">Групповой звонок</div><div style="font-size:12px;opacity:.7">5 участников • запись 02:14</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><div style="background:#1A1333;border-radius:12px;padding:16px;text-align:center;font-size:13px">Алексей 🎙</div><div style="background:#1A1333;border-radius:12px;padding:16px;text-align:center;font-size:13px">Катя 📹</div><div style="background:#1A1333;border-radius:12px;padding:16px;text-align:center;font-size:13px">Мама</div><div style="background:var(--coral);border-radius:12px;padding:16px;text-align:center;font-size:13px">Ты • REC</div></div><div style="display:flex;gap:8px;margin-top:10px;justify-content:center"><span style="background:white;color:var(--indigo);border-radius:999px;padding:6px 10px;font-size:12px">🎙</span><span style="background:var(--violet);color:white;border-radius:999px;padding:6px 10px;font-size:12px">📹</span><span style="background:var(--coral);color:white;border-radius:999px;padding:6px 10px;font-size:12px">■ Запись</span></div></div></div><div class="txt"><h4>Групповые звонки + запись</h4><p class="muted" style="font-size:13px">До 50 человек, шаринг, запись в 1 клик. Идеально для работы и учёбы.</p></div></div>
+    <div class="shot"><div class="ph" style="background:linear-gradient(180deg,#0F0C1F,var(--indigo))"><span class="tag">Stories • Опрос</span><div style="background:white;border-radius:16px;overflow:hidden;width:100%"><div style="height:110px;background:linear-gradient(135deg,var(--violet),var(--coral));display:grid;place-items:center;color:white;font-weight:800">STORY • Катя • 2 ч назад</div><div style="padding:12px"><div style="font-weight:800">📊 Нравится Caducei?</div><div style="margin-top:8px;display:flex;flex-direction:column;gap:6px"><div style="background:var(--lav);border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;justify-content:space-between;font-size:12px"><span>Да, огонь! 🔥</span><span>62%</span></div><div style="background:var(--indigo);color:white;border-radius:10px;padding:8px;display:flex;justify-content:space-between;font-size:12px"><span>Очень нравится</span><span>24%</span></div><div style="background:white;border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;justify-content:space-between;font-size:12px"><span>Нет</span><span>6%</span></div></div><div style="display:flex;gap:6px;margin-top:10px;font-size:14px"><span style="background:var(--lav);border-radius:999px;padding:4px 8px">❤️ 45</span><span style="background:var(--lav);border-radius:999px;padding:4px 8px">🔥 32</span></div></div></div></div><div class="txt"><h4>Stories + опросы</h4><p class="muted" style="font-size:13px">Спрашивай аудиторию и получай ответы мгновенно. Вовлечение x4.</p></div></div>
+  </div>
+  <div style="text-align:center;margin-top:14px"><a class="btn btn-main" href="#download">Хочу так же — скачать Caducei</a> <span style="color:var(--muted);font-size:13px">Бесплатно • 30 сек установка</span></div>
+</section>
+
+<section id="safe" style="background:var(--indigo);color:white;padding:36px 0">
+  <div class="container">
+    <div class="kicker" style="color:var(--violet2)">БЕЗОПАСНОСТЬ И ДОВЕРИЕ</div>
+    <h2 class="h2" style="color:white">Твои данные — только твои. Навсегда.</h2>
+    <div class="grid3" style="margin-top:16px">
+      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px"><h3>🔒 E2E-шифрование</h3><p style="opacity:.8">Чаты шифруются на твоём устройстве. Сервер видит только шум.</p></div>
+      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px"><h3>🚫 Без рекламы и трекинга</h3><p style="opacity:.8">Мы не продаём данные. Не показываем рекламу. Не следим.</p></div>
+      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px"><h3>🇷🇺 Сделано в России</h3><p style="opacity:.8">Сервер в РФ, платежи через РФ-сервисы. Работает при любых блокировках.</p></div>
+      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px"><h3>⚡ Молниеносно</h3><p style="opacity:.8">Сообщения долетают за 0,02 сек. Звонки без лагов.</p></div>
+      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px"><h3>💾 Ты владелец</h3><p style="opacity:.8">Можно поднять свой сервер — данные на твоём VPS.</p></div>
+      <div style="background:white;color:var(--indigo);border-radius:18px;padding:18px"><h3>✨ Дизайн будущего</h3><p style="color:var(--muted)">Midnight Indigo + Violet — выглядишь дороже Telegram и WhatsApp.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section container">
+  <div class="kicker">КОМУ ПОДХОДИТ CADUCEI</div>
+  <h2 class="h2">Для каждого — своё</h2>
+  <div class="grid4" style="margin-top:14px">
+    <div class="card"><h3>👨‍👩‍👧‍👦 Семьям</h3><p class="muted">Группы для семьи, stories для детей, безопасные звонки бабушке.</p></div>
+    <div class="card"><h3>💼 Бизнесу</h3><p class="muted">Боты с оплатой, каналы для клиентов, запись совещаний.</p></div>
+    <div class="card"><h3>🎓 Учителям</h3><p class="muted">Групповые уроки до 50 человек + запись. Разбор дома.</p></div>
+    <div class="card"><h3>₿ Крипто-комьюнити</h3><p class="muted">Принимай оплату криптой без банков. 5 РФ-провайдеров.</p></div>
+  </div>
+</section>
+
+<section style="background:var(--lav);border-top:1px solid var(--line);border-bottom:1px solid var(--line)" class="section">
+  <div class="container">
+    <div class="kicker" style="text-align:center">ОТЗЫВЫ</div>
+    <h2 class="h2" style="text-align:center">Уже 500 000+ человек выбрали Caducei</h2>
+    <div class="testis" style="margin-top:16px">
+      <div class="testi"><div class="quote">«Перешли с Telegram — дизайн Caducei просто космос! Папки спасли работу, а оплата криптой — клиентов.»</div><div class="person"><div class="pav">А</div><div><b>Анна, 28</b><div style="font-size:12px;color:var(--muted)">SMM-специалист, Москва</div></div><div style="margin-left:auto;color:#FFB800">★★★★★</div></div></div>
+      <div class="testi"><div class="quote">«Запись звонков — топ! Веду уроки, сразу сохраняю. Дети в восторге от опросов в stories.»</div><div class="person"><div class="pav">И</div><div><b>Игорь, 34</b><div style="font-size:12px;color:var(--muted)">Репетитор, Казань</div></div><div style="margin-left:auto;color:#FFB800">★★★★★</div></div></div>
+      <div class="testi"><div class="quote">«Принимаю оплату за курсы только криптой через Caducei — без блокировок. Вывод за день.»</div><div class="person"><div class="pav">М</div><div><b>Мария, 31</b><div style="font-size:12px;color:var(--muted)">Автор курсов, СПб</div></div><div style="margin-left:auto;color:#FFB800">★★★★★</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="premium" style="background:linear-gradient(180deg, var(--lav), white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)" class="section">
+  <div class="container">
+    <div class="kicker" style="text-align:center">CADUCEI PREMIUM ★ КАК В TELEGRAM</div>
+    <h2 class="h2" style="text-align:center">Премиум — больше возможностей, тот же вайб</h2>
+    <p class="muted" style="text-align:center;max-width:780px;margin:0 auto">Как Telegram Premium, но с оплатой <b>картой МИР</b> и криптой через РФ-сервисы. Без Visa/MC, без блокировок. Подписка, которой доверяют в России.</p>
+    <div class="grid3" style="margin-top:18px">
+      <div class="card" style="text-align:center;border:1px solid var(--line)"><div style="font-size:11px;letter-spacing:.1em;color:var(--muted);font-weight:800">МЕСЯЦ</div><div style="font-family:Manrope;font-weight:800;font-size:28px;margin:6px 0">299 ₽<span style="font-size:14px;color:var(--muted)">/мес</span></div><div style="font-size:13px;color:var(--muted)">Попробуй без риска</div><ul style="text-align:left;font-size:13px;line-height:1.7;margin:12px 0 0;padding-left:18px;color:var(--muted)"><li>Без рекламы</li><li>Файлы до 4 ГБ</li><li>Эксклюзивные стикеры</li><li>Расшифровка голосовых</li><li>Значок Premium ★</li></ul><a class="btn btn-main" style="width:100%;justify-content:center;margin-top:14px" href="#download">Выбрать</a></div>
+      <div class="card" style="text-align:center;border:2px solid var(--violet);box-shadow:0 12px 32px rgba(108,92,231,.18);transform:scale(1.02)"><div style="background:var(--violet);color:white;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;display:inline-block">🔥 ВЫГОДНО -33% • ХИТ</div><div style="font-size:11px;letter-spacing:.1em;color:var(--muted);font-weight:800;margin-top:8px">ГОД</div><div style="font-family:Manrope;font-weight:800;font-size:28px;margin:6px 0">2 390 ₽<span style="font-size:14px;color:var(--muted)">/год</span></div><div style="font-size:13px;color:var(--muted)">≈199 ₽/мес • экономия 1 198 ₽</div><ul style="text-align:left;font-size:13px;line-height:1.7;margin:12px 0 0;padding-left:18px;color:var(--muted)"><li>Всё из Premium месяц</li><li>Безлимитные папки (20)</li><li>Перевод сообщений</li><li>Ранний доступ к новинкам</li><li>Приоритетная поддержка</li></ul><a class="btn btn-main" style="width:100%;justify-content:center;margin-top:14px;background:linear-gradient(135deg,var(--indigo),var(--violet))" href="#download">Выбрать годовой</a></div>
+      <div class="card" style="text-align:center;border:1px solid var(--line)"><div style="font-size:11px;letter-spacing:.1em;color:var(--muted);font-weight:800">БИЗНЕС</div><div style="font-family:Manrope;font-weight:800;font-size:28px;margin:6px 0">599 ₽<span style="font-size:14px;color:var(--muted)">/мес</span></div><div style="font-size:13px;color:var(--muted)">Для команд до 50 чел</div><ul style="text-align:left;font-size:13px;line-height:1.7;margin:12px 0 0;padding-left:18px;color:var(--muted)"><li>Всё из Premium</li><li>Продвинутые боты и аналитика</li><li>Белая метка</li><li>SFU до 100 участников</li><li>Менеджер поддержки</li></ul><a class="btn btn-white" style="width:100%;justify-content:center;margin-top:14px" href="#download">Для бизнеса</a></div>
+    </div>
+    <div style="background:white;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:16px">
+      <div style="font-weight:800">💳 Оплата:</div><span style="background:var(--lav);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px">💳 Карта МИР • ЮKassa</span><span style="background:var(--lav);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px">💳 CloudPayments • Сбер • Тинькофф</span><span style="background:var(--indigo);color:white;border-radius:999px;padding:6px 10px;font-size:12px">₿ Крипта • 5 РФ-сервисов</span>
+      <span style="color:var(--muted);font-size:12px">Отмена в 1 клик • Доступ до конца периода</span>
+    </div>
+    <p style="text-align:center;color:var(--muted);font-size:12px;margin-top:8px">Как в Telegram Premium — только адаптировано для России: МИР вместо Visa/MC, крипта вместо Stripe. Честно и без блокировок.</p>
+  </div>
+</section>
+
+<section id="faq" class="section container">
+  <div class="kicker">FAQ</div>
+  <h2 class="h2">Частые вопросы</h2>
+  <div class="faq" style="margin-top:14px">
+    <details open><summary>Это бесплатно?</summary><p class="muted">Базовый Caducei — бесплатно навсегда. Premium — по желанию, от 199 ₽/мес. Платишь картой МИР или криптой — как удобно.</p></details>
+    <details><summary>Чем лучше Telegram?</summary><p class="muted">Нет рекламы, E2E по умолчанию, запись звонков, опросы в stories, оплата картой МИР/криптой через РФ. И дизайн дороже.</p></details>
+    <details><summary>Безопасно ли?</summary><p class="muted">Да. E2E-шифрование, локальные ключи, открытый протокол. Сервер можно поднять у себя — данные никуда не уходят.</p></details>
+    <details><summary>Где скачать?</summary><p class="muted">Google Play, RuStore и APK. На iPhone — скоро. На ПК — веб-версия в разработке.</p></details>
+    <details><summary>Как работает подписка?</summary><p class="muted">Выбираешь тариф → оплата МИР (ЮKassa/Сбер/Тинькофф) или криптой (CryptoCloud/Heleket) → Premium активируется мгновенно. Отмена в любой момент.</p></details>
+    <details><summary>Работает ли без VPN?</summary><p class="muted">Да. Серверы и платежи — в РФ. Никаких блокировок Stripe/PayPal, потому что их нет.</p></details>
+  </div>
+</section>
+
+<section id="download" class="container" style="padding-top:0">
+  <div class="cta">
+    <div><h2 style="margin:0 0 6px;font-family:Manrope">Готов начать?</h2><p style="margin:0;opacity:.9">Скачай Caducei за 30 секунд и позови друзей. Твой мир. Твоя связь.</p></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn" style="background:white;color:var(--indigo)" href="#">▶ Google Play</a>
+      <a class="btn" style="background:white;color:var(--indigo)" href="#">● RuStore</a>
+      <a class="btn" style="background:var(--mint);color:#063" href="#">⬇ APK</a>
+    </div>
+  </div>
+  <p style="text-align:center;color:var(--muted);font-size:12px;margin-top:8px">Бесплатно • 4,9★ • 500K+ загрузок • Сделано в России • Поддержка 24/7 • support@caducei.ru</p>
+</section>
+
+<footer class="footer">
+  <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+    <div>© 2026 Caducei • Твой мир. Твоя связь. • Сделано в России • Подписка МИР+крипта • Только РФ-сервисы — ЮKassa • Сбер • CryptoCloud • Heleket • AAIO • CryptoBot • Lava.ru</div>
+    <div><a href="#why">Почему мы</a> • <a href="#features">Функции</a> • <a href="#screens">Скриншоты</a> • <a href="mailto:support@caducei.ru">support@caducei.ru</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

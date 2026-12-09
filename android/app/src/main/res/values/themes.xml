@@ -1,0 +1,4 @@
+<resources>
+    <style name="Theme.Caducei" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.Messenger" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>
